@@ -1,0 +1,350 @@
+/* Make the app fill the screen */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f7;
+}
+
+/* Top bar */
+.top-bar {
+  flex-shrink: 0;
+  width: 100%;
+  background: #991f59;
+  color: white;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.top-bar h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.top-bar p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.admin-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+/* Content area */
+.content {
+  flex: 1;
+  padding: 16px 24px 24px;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+  border-radius: 4px;
+  padding: 8px 16px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background: #1976d2;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #333;
+  border: 1px solid #ccc;
+}
+
+.empty-state {
+  color: #666;
+}
+
+/* Alerts table */
+.alerts-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.alerts-table th,
+.alerts-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  font-size: 14px;
+}
+
+.alerts-table th {
+  background: #f0f0f3;
+  font-weight: 600;
+}
+
+.alerts-table tbody tr {
+  cursor: pointer;
+}
+
+.alerts-table tbody tr:hover {
+  background: #fafafa;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: white;
+  max-width: 720px;
+  width: 95%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  padding: 20px 24px 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  box-sizing: border-box;
+}
+
+.modal h2 {
+  margin-top: 0;
+}
+
+.modal-section {
+  margin-top: 16px;
+}
+
+.modal-section h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.modal-section p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+.media-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.media-list li {
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
+.media-list a {
+  color: #1976d2;
+  text-decoration: none;
+}
+
+.media-list a:hover {
+  text-decoration: underline;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #eee;
+  font-size: 11px;
+  margin-right: 6px;
+}
+
+/* Modal actions */
+.modal-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.toast-popup {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1200;
+}
+
+.toast-card {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  max-width: 320px;
+}
+
+.toast-card p {
+  margin: 8px 0;
+}
+
+.toast-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+/* ===== New alert centered popup ===== */
+
+.new-alert-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+}
+
+.new-alert-modal {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px 28px;
+  max-width: 520px;
+  width: 90%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  text-align: left;
+}
+
+.new-alert-modal h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.new-alert-main {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.new-alert-meta {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.new-alert-meta p {
+  margin: 4px 0;
+}
+
+.new-alert-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* --- Title row (dot + title) --- */
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* --- Red fading light indicator --- */
+.alert-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  opacity: 0;           /* off by default */
+  transform: scale(0.95);
+  pointer-events: none; /* just decorative */
+}
+
+/* Only active while isRinging is true */
+.alert-light-on {
+  opacity: 0.35;
+  animation: alertFade 1.6s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.45);
+  background: rgba(255, 0, 0, 0.9);
+}
+
+@keyframes alertFade {
+  0% {
+    opacity: 0.2;
+    transform: scale(0.95);
+    box-shadow: 0 0 6px rgba(255, 0, 0, 0.25);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+    box-shadow: 0 0 14px rgba(255, 0, 0, 0.6);
+  }
+  100% {
+    opacity: 0.2;
+    transform: scale(0.95);
+    box-shadow: 0 0 6px rgba(255, 0, 0, 0.25);
+  }
+}
+/* Full-screen red warning overlay when ringing */
+.ringing-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 0, 0, 0.35);
+  animation: ringingFade 1.6s ease-in-out infinite;
+  pointer-events: none; /* allow clicks through */
+  z-index: 1;
+}
+
+/* Keep popups/modals above the red overlay */
+.new-alert-backdrop,
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+@keyframes ringingFade {
+  0% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0.12;
+  }
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.web-logo {
+  height: 100px;
+  width: auto;
+}

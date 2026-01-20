@@ -1,0 +1,271 @@
+/* src/App.css */
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #111827;
+  background-color: #f3f4f6;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* Root sizing */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding:0;
+}
+
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  color: #111827;
+  background-color: #f3f4f6;
+  height: 100%;
+  width:100%;
+  margin:0;
+  padding:0;
+}
+
+body {
+  margin: 0;
+}
+
+/* Main app wrapper */
+.app-root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-info {
+  display: flex;
+  align-items: center;
+  gap: 16px; /* space between email and button */
+}
+
+
+/* Top bar */
+.top-bar {
+  width: 100%;                 /* stretch full width */
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+
+  padding: 12px 24px;
+  background-color: #991f59;
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.top-bar h1 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+}
+
+.top-bar p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* MAIN AREA – full width */
+.content {
+  flex: 1;
+  padding: 24px 32px;
+  width: 100%;       /* take all horizontal space */
+  max-width: none;   /* no artificial limit */
+  margin: 0;         /* no centering margin */
+  box-sizing: border-box;
+}
+
+.empty-state {
+  margin-top: 40px;
+  font-size: 1rem;
+  color: #6b7280;
+}
+
+/* Users table */
+.users-table {
+  width: 100%;                  /* fill content width */
+  border-collapse: collapse;
+  background: white;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.users-table thead {
+  background: #f9fafb;
+}
+
+.users-table th,
+.users-table td {
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.users-table tbody tr {
+  cursor: pointer;
+}
+
+.users-table tbody tr:hover {
+  background: #f3f4ff;
+}
+
+.truncate {
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Modal */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal {
+  background: white;
+  max-width: 840px;
+  width: 100%;
+  max-height: 90vh;
+  border-radius: 1rem;
+  padding: 20px 24px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.4);
+  overflow-y: auto;
+}
+
+.modal h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.modal-section {
+  margin-bottom: 16px;
+}
+
+.modal-section h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.modal-section p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+}
+
+.id-images .id-image-row {
+  display: flex;
+  gap: 16px;
+}
+
+.id-image-row > div {
+  flex: 1;
+}
+
+.id-image-row img {
+  max-width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #e5e7eb;
+}
+
+.no-image {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+/* Form + buttons */
+
+textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 8px;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  resize: vertical;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+button {
+  font-family: inherit;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-danger {
+  border-radius: 999px;
+  border: none;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary {
+  background: #16a34a;
+  color: white;
+}
+
+.btn-primary:disabled,
+.btn-danger:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: white;
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #111827;
+}
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.web-logo {
+  height: 100px;
+  width: auto;
+}
